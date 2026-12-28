@@ -31,14 +31,14 @@ h1,h2,h3,h4,h5,.black{font-family:"Thmanyah",sans-serif;font-weight:900;line-hei
 p{margin:0 0 10px}
 a{color:var(--acc);text-decoration:none}
 img{max-width:100%}
-.container{width:100%;max-width:1080px;margin:0 auto;padding:0 16px}
+.container{width:100%;max-width:1360px;margin:0 auto;padding:0 16px}
 .muted{color:var(--muted)}
 .small{font-size:.82rem}
 .mt-1{margin-top:8px}.mt-2{margin-top:16px}.mt-3{margin-top:24px}
 
 /* ============ الشريط العلوي ============ */
 .topbar{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff;border-bottom:4px solid var(--acc)}
-.topbar-in{width:100%;max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.topbar-in{width:100%;max-width:1360px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;min-width:0}
 .brand-logo{width:54px;height:36px;object-fit:contain;flex:0 0 auto}
 .brand strong{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -148,7 +148,10 @@ main{padding-bottom:96px}
 .lesson-head{padding:18px 0 4px;border-bottom:3px solid var(--ink)}
 .lesson-head h2{font-size:1.4rem}
 .lesson-head .obj{font-size:.86rem;color:var(--muted);margin-top:6px}
-.lesson-body{max-width:70ch}
+.lesson-layout{width:100%;max-width:1360px;margin:0 auto;padding:0}
+@media(min-width:1100px){.lesson-layout{padding:0 16px}}
+.lesson-body{max-width:none}
+.lesson-body h3{scroll-margin-top:96px}
 .lesson-body h3{font-size:1.08rem;margin:26px 0 8px;padding-inline-start:10px;border-inline-start:4px solid var(--acc)}
 .lesson-body p{font-size:.96rem}
 .lesson-body ul,.lesson-body ol{margin:8px 0 14px;padding-inline-start:22px}
@@ -166,6 +169,7 @@ main{padding-bottom:96px}
 .lesson-body tr:nth-child(even) td{background:var(--soft)}
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 
+/* ============ العمود الجانبي في الدرس (شاشات كبيرة) ============ */
 /* خطّاف الدرس داخل الشرح */
 .hook{
   background:var(--card);border:2px solid var(--acc);border-inline-start-width:8px;border-radius:var(--r);
@@ -319,19 +323,26 @@ body.review-test .hook-card{cursor:pointer}
 }
 .toast.show{opacity:1;transform:translate(50%,0)}
 
+/* ============ الرسمة التوضيحية ============ */
+.fig{margin:18px 0 4px;border:2px solid var(--line);border-radius:var(--r-sm);background:var(--card);padding:12px 14px 10px}
+.fig .fig-label{display:inline-block;background:var(--acc);color:#fff;font-size:.7rem;font-weight:900;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.fig .fig-frame{display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
+.fig img{width:auto;max-width:100%;max-height:220px;display:block}
+.fig figcaption{font-size:.82rem;line-height:1.8;color:var(--muted);margin-top:8px;text-align:center}
+@media(min-width:900px){.fig img{max-height:270px}}
+footer.site .credit{font-size:.74rem;line-height:1.9;color:var(--muted);margin-top:6px}
+footer.site .credit a{color:var(--ink);font-weight:900;text-decoration:underline}
+
 footer.site{border-top:3px solid var(--ink);margin-top:40px;padding:16px 0 30px;font-size:.78rem;color:var(--muted)}
 
-@media(min-width:1200px){
-  .container,.topbar-in{max-width:1360px}
-  .lesson-body{max-width:90ch}
-}
-@media(min-width:1600px){
-  .container,.topbar-in{max-width:1560px}
-  .lesson-body{max-width:100ch}
+/* ============ الشاشات الكبيرة: المحتوى ياخد عرض الصفحة ============ */
+@media(min-width:1100px){
+  .lesson-body .mini-cards{grid-template-columns:repeat(3,1fr)}
 }
 
 @media print{
   .topbar,.bottom-nav,.lesson-nav,.btn,.tabs{display:none!important}
+  .lesson-body{max-width:none!important}
   body{background:#fff}
   .hook,.master-hook{border-color:#000}
   .master-hook{background:#fff;color:#000}
@@ -340,4 +351,6 @@ footer.site{border-top:3px solid var(--ink);margin-top:40px;padding:16px 0 30px;
   .master-hook .line{color:#000}
   .story,.story .cue{color:#000!important}
   .example{border-color:#000;background:#fff}
+  .fig{border-color:#000;background:#fff}
+  .fig .fig-frame{background:#fff;border-color:#000}
 }

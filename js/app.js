@@ -100,6 +100,17 @@ function hookHtml(h,{master=false}={}){
   </div>`;
 }
 
+/* ---------- الرسمة التوضيحية ---------- */
+function figHtml(l){
+  const f = l && l.fig;
+  if(!f || !f.src) return "";
+  return `<figure class="fig">
+    <div class="fig-label">رسمة توضيحية</div>
+    <div class="fig-frame"><img src="${esc(f.src)}" alt="${esc(f.alt||"")}" loading="lazy" decoding="async" /></div>
+    ${f.cap?`<figcaption>${esc(f.cap)}</figcaption>`:""}
+  </figure>`;
+}
+
 /* ---------- محتوى الدرس ---------- */
 function renderContent(blocks){
   return (blocks||[]).map(b=>{
@@ -425,6 +436,8 @@ function viewLesson(id){
     </div>` : "";
 
   app.innerHTML = `
+  <div class="lesson-layout">
+  <div class="lesson-main">
   <div class="crumb"><a href="#/course">المقرر</a> / <a href="#/unit/${u.id}">${esc(u.title)}</a></div>
   <div class="lesson-head">
     <h2>${esc(l.title)}</h2>
@@ -432,6 +445,7 @@ function viewLesson(id){
   </div>
   <div class="lesson-body">
     ${hookHtml(l.hook)}
+    ${figHtml(l)}
     ${renderContent(blocks.slice(0,half))}
     ${firstChecks.map((q,i)=>checkHtml(q,`${l.id}-a${i}`)).join("")}
     ${renderContent(blocks.slice(half))}
@@ -443,6 +457,8 @@ function viewLesson(id){
   <div class="lesson-nav">
     ${prev?`<a class="btn btn-ghost" href="#/lesson/${prev.lesson.id}">→ السابق</a>`:"<span></span>"}
     ${next?`<a class="btn btn-primary" href="#/lesson/${next.lesson.id}">التالي ←</a>`:`<a class="btn btn-primary" href="#/review">المراجعة</a>`}
+  </div>
+  </div>
   </div>`;
 
   bindChecks(app, ok=>{ if(!ok) toast("راجع جملة الربط فوق"); });
